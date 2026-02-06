@@ -1,5 +1,3 @@
-from functools import lru_cache
-
 from pydantic import BaseModel, Field
 
 
@@ -48,6 +46,11 @@ class UserDictRepository:
 
     def update_calories_eaten(self, user_id: int, value: int) -> User:
         self.users[user_id].daily.calories_eaten += value
+
+        return self.users[user_id]
+
+    def update_calories_burned(self, user_id: int, value: int) -> User:
+        self.users[user_id].daily.calories_burned += value
 
         return self.users[user_id]
 

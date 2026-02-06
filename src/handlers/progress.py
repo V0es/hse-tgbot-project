@@ -2,7 +2,7 @@ from aiogram import Router
 from aiogram.filters import Command
 from aiogram.types import Message
 
-from src.users import user_repo
+from users import user_repo
 
 router = Router()
 
@@ -15,11 +15,11 @@ async def check_progress(message: Message) -> None:
     if not user:
         return
     await message.answer(
-        "Вода:"
-        f"- Выпито: {user.daily.water} мл из {user.goals.water} мл"
-        f"- Осталось: {user.goals.water - user.daily.water} мл\n"
-        "Калории:"
-        f"- Потреблено: {user.daily.calories_eaten} ккал из {user.goals.calories} ккал"
-        f"- Сожжено: {user.daily.calories_burned} ккал"
-        f"- Баланс: {user.daily.calories_eaten - user.daily.calories_burned} ккал"
+        "Вода:\n"
+        f"\t- Выпито: {user.daily.water} мл из {user.goals.water} мл\n"
+        f"\t- Осталось: {user.goals.water - user.daily.water} мл\n\n"
+        "Калории:\n"
+        f"\t- Потреблено: {user.daily.calories_eaten} ккал из {user.goals.calories} ккал\n"
+        f"\t- Сожжено: {user.daily.calories_burned} ккал\n"
+        f"\t- Баланс: {user.daily.calories_eaten - user.daily.calories_burned} ккал"
     )

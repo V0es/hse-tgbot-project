@@ -2,7 +2,8 @@ from aiogram import Router
 from aiogram.filters import Command
 from aiogram.types import Message
 
-from src.users import user_repo
+from config import WORKOUTS
+from users import user_repo
 
 router = Router()
 
@@ -15,6 +16,17 @@ async def process_workout(message: Message) -> None:
     cmd = message.text.split(maxsplit=1)[1]
     train_type, duration = cmd.rsplit(maxsplit=1)
 
-    waters = int(duration) // 30
+    user_id = message.from_user.id if message.from_user else 0
 
-    user_repo
+    workout_water = (int(duration) // 30) * 200
+
+    burnage = WORKOUTS.get(train_type)
+    if not burnage:
+        await message.answer("Такой тренировки нет в базе, считаем как 7 ккал/мин")
+        burnage = 7
+
+    await message.answer(
+        f"{train_type} {duration} минут — {burnage * int(duration)} ккал. Дополнительно: выпейте {workout_water} мл воды."
+    )
+    user_repo.update_daily_water(user_id, workout_water)
+    user_repo.update_calories_burned(user_id, burnage * int(duration))

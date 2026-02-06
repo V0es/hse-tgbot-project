@@ -5,8 +5,8 @@ from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
-from src.states import ProfileSetting
-from src.users import Goals, Profile, User, user_repo
+from states import ProfileSetting
+from users import Goals, Profile, User, user_repo
 
 router = Router()
 
@@ -50,8 +50,6 @@ async def process_location(message: Message, state: FSMContext) -> None:
     data = await state.update_data(location=message.text)
     await state.clear()
     save_profile(message, data)
-
-    await message.answer(str(user_repo.get_user_by_id(message.from_user.id)))
 
 
 def save_profile(message: Message, data: dict[str, Any]) -> None:

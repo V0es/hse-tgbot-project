@@ -3,6 +3,9 @@ from functools import lru_cache
 from pydantic import BaseModel, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+WORKOUTS = {"бег": 10, "отжимания": 5, "подтягивания": 7, "плавание": 11, "теннис": 8}
+FOODS = {"банан": 89, "шоколад": 200, "хлеб": 150}
+
 
 class BotSettings(BaseModel):
     token: str | None = None

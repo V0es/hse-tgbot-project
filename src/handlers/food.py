@@ -3,8 +3,9 @@ from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
-from src.states import FoodLogging
-from src.users import user_repo
+from config import FOODS
+from states import FoodLogging
+from users import user_repo
 
 router = Router()
 
@@ -19,7 +20,10 @@ async def process_foodname(message: Message, state: FSMContext) -> None:
     await state.update_data(food_name=food_name)
 
     # TODO: get calorage
-    calorage = ...
+    calorage = FOODS.get(food_name)
+    if not calorage:
+        await message.answer("Такой еды нет в базе, считаем как 50 ккал на 100 г")
+        calorage = 50
 
     await state.update_data(calorage=calorage)
 
@@ -43,9 +47,5 @@ async def process_food_amount(message: Message, state: FSMContext) -> None:
     calorage = await state.get_value("calorage")
 
     await state.clear()
-
-    if not calorage:
-        await message.answer("Не найдена калорийность!")
-        return
 
     await message.answer(f"Записано: {calorage / 100 * food_amount}")

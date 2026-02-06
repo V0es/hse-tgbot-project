@@ -2,7 +2,7 @@ from aiogram import Router
 from aiogram.filters import Command
 from aiogram.types import Message
 
-from src.users import user_repo
+from users import user_repo
 
 router = Router()
 

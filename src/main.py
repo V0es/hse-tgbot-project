@@ -6,8 +6,8 @@ from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 
+from config import get_settings
 from handlers import food, profile, progress, water, workout
-from src.config import get_settings
 
 
 async def main() -> None:
